@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diffie-Hellman Key Exchange</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        p { margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>&#128274; Diffie-Hellman Key Exchange</h1>
+    <div class="box">
+        <input id="q" type="number" placeholder="Enter Prime (q)">
+        <input id="alpha" type="number" placeholder="Enter Base (&#945;)">
+        <input id="xa" type="number" placeholder="Alice Private Key (xA)">
+        <input id="xb" type="number" placeholder="Bob Private Key (xB)">
+        <br>
+        <button onclick="calculate()">Calculate</button>
+        <p id="ya"></p>
+        <p id="yb"></p>
+        <p id="k1"></p>
+        <p id="k2"></p>
+    </div>
+    <script>
+        function powerMod(base, exp, mod) {
+            let result = 1n;
+            base = BigInt(base) % BigInt(mod);
+            exp = BigInt(exp);
+            mod = BigInt(mod);
+            while (exp > 0n) {
+                if (exp % 2n === 1n) result = (result * base) % mod;
+                exp = exp / 2n;
+                base = (base * base) % mod;
+            }
+            return Number(result);
+        }
+
+        function calculate() {
+            let q = +document.getElementById('q').value;
+            let alpha = +document.getElementById('alpha').value;
+            let xa = +document.getElementById('xa').value;
+            let xb = +document.getElementById('xb').value;
+
+            let YA = powerMod(alpha, xa, q);
+            let YB = powerMod(alpha, xb, q);
+            let K1 = powerMod(YB, xa, q);
+            let K2 = powerMod(YA, xb, q);
+
+            document.getElementById('ya').innerText = "YA (Alice Public Key): " + YA;
+            document.getElementById('yb').innerText = "YB (Bob Public Key): " + YB;
+            document.getElementById('k1').innerText = "K1 (Alice Secret Key): " + K1;
+            document.getElementById('k2').innerText = "K2 (Bob Secret Key): " + K2;
+        }
+    </script>
+</body>
+</html>
