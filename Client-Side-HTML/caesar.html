@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Caesar Cipher</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5efe6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+            width: 400px;
+            text-align: center;
+        }
+        h2 { margin-bottom: 15px; }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        #out { margin-top: 15px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Caesar Cipher</h2>
+        <input id="text" placeholder="Enter text" />
+        <input id="shift" type="number" placeholder="Enter shift value" />
+        <br>
+        <button onclick="encrypt()">Encrypt</button>
+        <button onclick="decrypt()">Decrypt</button>
+        <p id="out"></p>
+    </div>
+    <script>
+        function caesarEncrypt(text, shift) {
+            let result = "";
+            for (let i = 0; i < text.length; i++) {
+                let ch = text[i];
+                if (ch.match(/[a-z]/i)) {
+                    let code = text.charCodeAt(i);
+                    if (code >= 65 && code <= 90) {
+                        ch = String.fromCharCode(((code - 65 + shift) % 26 + 26) % 26 + 65);
+                    } else if (code >= 97 && code <= 122) {
+                        ch = String.fromCharCode(((code - 97 + shift) % 26 + 26) % 26 + 97);
+                    }
+                }
+                result += ch;
+            }
+            return result;
+        }
+
+        function caesarDecrypt(text, shift) {
+            return caesarEncrypt(text, 26 - shift);
+        }
+
+        function encrypt() {
+            let text = document.getElementById("text").value;
+            let shift = parseInt(document.getElementById("shift").value);
+            if (!text || isNaN(shift)) {
+                document.getElementById("out").innerText = "⚠ Enter valid text and shift!";
+                return;
+            }
+            document.getElementById("out").innerText = "Encrypted: " + caesarEncrypt(text, shift);
+        }
+
+        function decrypt() {
+            let text = document.getElementById("text").value;
+            let shift = parseInt(document.getElementById("shift").value);
+            if (!text || isNaN(shift)) {
+                document.getElementById("out").innerText = "⚠ Enter valid text and shift!";
+                return;
+            }
+            document.getElementById("out").innerText = "Decrypted: " + caesarDecrypt(text, shift);
+        }
+    </script>
+</body>
+</html>
