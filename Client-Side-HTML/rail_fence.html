@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Rail Fence Cipher</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5efe6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+            width: 400px;
+            text-align: center;
+        }
+        h2 { margin-bottom: 15px; }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        #out { margin-top: 15px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Rail Fence Cipher</h2>
+        <input id="text" placeholder="Enter text" />
+        <input id="rails" type="number" min="2" placeholder="Enter number of rails" />
+        <br>
+        <button onclick="encrypt()">Encrypt</button>
+        <button onclick="decrypt()">Decrypt</button>
+        <p id="out"></p>
+    </div>
+    <script>
+        function railFenceEncrypt(text, rails) {
+            if (rails <= 1) return text;
+            let fence = Array.from({ length: rails }, () => []);
+            let rail = 0, dir = 1;
+            for (let ch of text) {
+                fence[rail].push(ch);
+                rail += dir;
+                if (rail === 0 || rail === rails - 1) dir *= -1;
+            }
+            return fence.flat().join('');
+        }
+
+        function railFenceDecrypt(cipher, rails) {
+            if (rails <= 1) return cipher;
+            let n = cipher.length;
+            let pattern = [];
+            let rail = 0, dir = 1;
+            for (let i = 0; i < n; i++) {
+                pattern.push(rail);
+                rail += dir;
+                if (rail === 0 || rail === rails - 1) dir *= -1;
+            }
+            let sorted = [...pattern.keys()].sort((a, b) => pattern[a] - pattern[b]);
+            let result = Array(n);
+            cipher.split('').forEach((ch, i) => { result[sorted[i]] = ch; });
+            return result.join('');
+        }
+
+        function encrypt() {
+            let text = document.getElementById("text").value;
+            let rails = parseInt(document.getElementById("rails").value);
+            if (!text || isNaN(rails)) {
+                document.getElementById("out").innerText = "⚠ Enter valid text and rails!";
+                return;
+            }
+            document.getElementById("out").innerText = "Encrypted: " + railFenceEncrypt(text, rails);
+        }
+
+        function decrypt() {
+            let text = document.getElementById("text").value;
+            let rails = parseInt(document.getElementById("rails").value);
+            if (!text || isNaN(rails)) {
+                document.getElementById("out").innerText = "⚠ Enter valid text and rails!";
+                return;
+            }
+            document.getElementById("out").innerText = "Decrypted: " + railFenceDecrypt(text, rails);
+        }
+    </script>
+</body>
+</html>
