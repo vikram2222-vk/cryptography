@@ -2,19 +2,32 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# ── Caesar ──────────────────────────────────────────────
-def caesar_encrypt(text, shift):
+# ── Monoalphabetic ──────────────────────────────────────
+import string
+
+def mono_encrypt(text, key):
+    key = key.upper()
+    table = str.maketrans(string.ascii_uppercase, key)
     result = ""
     for ch in text:
         if ch.isalpha():
-            base = 65 if ch.isupper() else 97
-            result += chr((ord(ch) - base + shift) % 26 + base)
+            upper = ch.upper().translate(table)
+            result += upper if ch.isupper() else upper.lower()
         else:
             result += ch
     return result
 
-def caesar_decrypt(text, shift):
-    return caesar_encrypt(text, -shift)
+def mono_decrypt(text, key):
+    key = key.upper()
+    table = str.maketrans(key, string.ascii_uppercase)
+    result = ""
+    for ch in text:
+        if ch.isalpha():
+            upper = ch.upper().translate(table)
+            result += upper if ch.isupper() else upper.lower()
+        else:
+            result += ch
+    return result
 
 # ── Rail Fence ───────────────────────────────────────────
 def rail_fence_encrypt(text, key):
@@ -67,29 +80,27 @@ def mod_exp(base, exp, mod):
 def home():
     return render_template("home.html")
 
-@app.route("/caesar", methods=["GET", "POST"])
-def caesar():
-    text = shift = result = message = result_label = ""
+@app.route("/monoalphabetic", methods=["GET", "POST"])
+def monoalphabetic():
+    text = key = result = message = result_label = ""
     if request.method == "POST":
         text = request.form.get("text", "").strip()
-        shift = request.form.get("shift", "").strip()
+        key = request.form.get("key", "").strip().upper()
         action = request.form.get("action", "")
-        if not text and not shift:
-            message = "Please enter the text and shift value."
+        if not text and not key:
+            message = "Please enter the text and key."
         elif not text:
             message = "Please enter the text."
-        elif not shift:
-            message = "Please enter the shift value."
+        elif not key:
+            message = "Please enter the key."
+        elif len(key) != 26 or not key.isalpha() or len(set(key)) != 26:
+            message = "Key must be 26 unique letters (a permutation of A-Z)."
         else:
-            try:
-                s = int(shift)
-                if action == "encrypt":
-                    result, result_label = caesar_encrypt(text, s), "Encrypted Text"
-                else:
-                    result, result_label = caesar_decrypt(text, s), "Decrypted Text"
-            except ValueError:
-                message = "Shift must be a number."
-    return render_template("caesar.html", text=text, shift=shift,
+            if action == "encrypt":
+                result, result_label = mono_encrypt(text, key), "Encrypted Text"
+            else:
+                result, result_label = mono_decrypt(text, key), "Decrypted Text"
+    return render_template("monoalphabetic.html", text=text, key=key,
                            result=result, message=message, result_label=result_label)
 
 @app.route("/railfence", methods=["GET", "POST"])

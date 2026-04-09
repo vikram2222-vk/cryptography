@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Monoalphabetic Cipher</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial; background: #f5efe6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 440px; text-align: center; }
+        h2 { margin-bottom: 8px; color: #2e7d32; }
+        .hint { font-size: 12px; color: #888; margin-bottom: 12px; }
+        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        button { background: #2e7d32; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; margin: 5px; font-size: 14px; }
+        button:hover { background: #1b5e20; }
+        #out { margin-top: 15px; font-weight: bold; color: #333; word-break: break-all; }
+        .back { display: inline-block; margin-top: 15px; color: #2e7d32; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Monoalphabetic Cipher</h2>
+        <p class="hint">Key = 26 unique letters mapping A→Z (e.g. QWERTYUIOPASDFGHJKLZXCVBNM)</p>
+        <input id="text" placeholder="Enter text" />
+        <input id="key" placeholder="Enter 26-letter key" maxlength="26" />
+        <br>
+        <button onclick="run('encrypt')">Encrypt</button>
+        <button onclick="run('decrypt')">Decrypt</button>
+        <p id="out"></p>
+        <a class="back" href="../index.html">← Back to Home</a>
+    </div>
+    <script>
+        const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        function validateKey(key) {
+            key = key.toUpperCase();
+            return key.length === 26 && /^[A-Z]+$/.test(key) && new Set(key).size === 26;
+        }
+
+        function monoEncrypt(text, key) {
+            key = key.toUpperCase();
+            return text.split('').map(ch => {
+                if (/[a-zA-Z]/.test(ch)) {
+                    const idx = ALPHA.indexOf(ch.toUpperCase());
+                    const enc = key[idx];
+                    return ch === ch.toUpperCase() ? enc : enc.toLowerCase();
+                }
+                return ch;
+            }).join('');
+        }
+
+        function monoDecrypt(text, key) {
+            key = key.toUpperCase();
+            return text.split('').map(ch => {
+                if (/[a-zA-Z]/.test(ch)) {
+                    const idx = key.indexOf(ch.toUpperCase());
+                    const dec = ALPHA[idx];
+                    return ch === ch.toUpperCase() ? dec : dec.toLowerCase();
+                }
+                return ch;
+            }).join('');
+        }
+
+        function run(action) {
+            const text = document.getElementById("text").value;
+            const key = document.getElementById("key").value;
+            const out = document.getElementById("out");
+            if (!text || !key) { out.innerText = "⚠ Enter text and key!"; return; }
+            if (!validateKey(key)) { out.innerText = "⚠ Key must be 26 unique letters!"; return; }
+            const result = action === 'encrypt' ? monoEncrypt(text, key) : monoDecrypt(text, key);
+            out.innerText = (action === 'encrypt' ? "Encrypted: " : "Decrypted: ") + result;
+        }
+    </script>
+</body>
+</html>

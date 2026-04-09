@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Caesar Cipher</title>
+    <title>Monoalphabetic Cipher</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial; background: #f5efe6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 420px; text-align: center; }
-        h2 { margin-bottom: 15px; color: #2e7d32; }
+        .box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 440px; text-align: center; }
+        h2 { margin-bottom: 8px; color: #2e7d32; }
+        .hint { font-size: 12px; color: #888; margin-bottom: 12px; }
         input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
         button { background: #2e7d32; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; margin: 5px; font-size: 14px; }
         button:hover { background: #1b5e20; }
-        .result { margin-top: 15px; font-weight: bold; color: #333; }
-        .error { color: red; margin-top: 10px; }
+        .result { margin-top: 15px; font-weight: bold; color: #333; word-break: break-all; }
+        .error { color: red; margin-top: 10px; font-size: 13px; }
         .back { display: inline-block; margin-top: 15px; color: #2e7d32; text-decoration: none; font-size: 13px; }
     </style>
 </head>
 <body>
     <div class="box">
-        <h2>Caesar Cipher</h2>
+        <h2>Monoalphabetic Cipher</h2>
+        <p class="hint">Key = 26 unique letters mapping A→Z (e.g. QWERTYUIOPASDFGHJKLZXCVBNM)</p>
         <form method="POST">
             <input name="text" placeholder="Enter text" value="{{ text }}" />
-            <input name="shift" type="number" placeholder="Enter shift value" value="{{ shift }}" />
+            <input name="key" placeholder="Enter 26-letter key" value="{{ key }}" maxlength="26" />
             <br>
             <button type="submit" name="action" value="encrypt">Encrypt</button>
             <button type="submit" name="action" value="decrypt">Decrypt</button>
