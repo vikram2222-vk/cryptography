@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cryptography Project</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f5efe6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { text-align: center; padding: 40px 20px; }
+        h1 { font-size: 2rem; margin-bottom: 10px; color: #2e7d32; }
+        p { color: #555; margin-bottom: 30px; }
+        .cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.12); padding: 30px 25px; width: 200px; text-decoration: none; color: #333; transition: transform .2s; }
+        .card:hover { transform: translateY(-4px); }
+        .card h2 { font-size: 1.1rem; margin-bottom: 8px; color: #2e7d32; }
+        .card p { font-size: 0.85rem; color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Cryptography Project</h1>
+        <p>Classic cryptographic algorithms implemented with Flask</p>
+        <div class="cards">
+            <a class="card" href="/caesar">
+                <h2>Caesar Cipher</h2>
+                <p>Shift-based substitution cipher</p>
+            </a>
+            <a class="card" href="/railfence">
+                <h2>Rail Fence Cipher</h2>
+                <p>Zigzag transposition cipher</p>
+            </a>
+            <a class="card" href="/diffiehellman">
+                <h2>Diffie-Hellman</h2>
+                <p>Key exchange algorithm</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

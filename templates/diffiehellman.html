@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Diffie-Hellman Key Exchange</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial; background: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 420px; text-align: center; }
+        h2 { margin-bottom: 15px; color: #2e7d32; }
+        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        button { background: #2e7d32; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin-top: 8px; font-size: 14px; }
+        button:hover { background: #1b5e20; }
+        .result p { margin-top: 10px; font-weight: bold; color: #333; }
+        .error { color: red; margin-top: 10px; }
+        .back { display: inline-block; margin-top: 15px; color: #2e7d32; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔐 Diffie-Hellman Key Exchange</h2>
+        <form method="POST">
+            <input name="p" type="number" placeholder="Enter Prime (p)" value="{{ p }}">
+            <input name="g" type="number" placeholder="Enter Base (g)" value="{{ g }}">
+            <input name="a" type="number" placeholder="Alice Private Key (a)" value="{{ a }}">
+            <input name="b" type="number" placeholder="Bob Private Key (b)" value="{{ b }}">
+            <br>
+            <button type="submit">Calculate</button>
+        </form>
+        {% if message %}<p class="error">{{ message }}</p>{% endif %}
+        {% if result %}
+        <div class="result">
+            <p>A (Alice Public Key): {{ result.A }}</p>
+            <p>B (Bob Public Key): {{ result.B }}</p>
+            <p>K1 (Alice Secret Key): {{ result.key1 }}</p>
+            <p>K2 (Bob Secret Key): {{ result.key2 }}</p>
+        </div>
+        {% endif %}
+        <a class="back" href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

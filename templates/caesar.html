@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Caesar Cipher</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial; background: #f5efe6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 420px; text-align: center; }
+        h2 { margin-bottom: 15px; color: #2e7d32; }
+        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        button { background: #2e7d32; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; margin: 5px; font-size: 14px; }
+        button:hover { background: #1b5e20; }
+        .result { margin-top: 15px; font-weight: bold; color: #333; }
+        .error { color: red; margin-top: 10px; }
+        .back { display: inline-block; margin-top: 15px; color: #2e7d32; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Caesar Cipher</h2>
+        <form method="POST">
+            <input name="text" placeholder="Enter text" value="{{ text }}" />
+            <input name="shift" type="number" placeholder="Enter shift value" value="{{ shift }}" />
+            <br>
+            <button type="submit" name="action" value="encrypt">Encrypt</button>
+            <button type="submit" name="action" value="decrypt">Decrypt</button>
+        </form>
+        {% if message %}<p class="error">{{ message }}</p>{% endif %}
+        {% if result %}<p class="result">{{ result_label }}: {{ result }}</p>{% endif %}
+        <a class="back" href="/">← Back to Home</a>
+    </div>
+</body>
+</html>
